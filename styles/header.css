@@ -39,7 +39,9 @@ header {
 #headerProfilePic {
 	--fill-color: var(--foreground-color);
 	transition: all 0.5s;
-	height: 75vh;
+	/* [polish-6] Cap the head at mid viewport widths so it clears the intro
+	   box instead of poking through it */
+	height: min(75vh, 55vw);
 	filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.5));
 	aspect-ratio: 1;
 	position: absolute;

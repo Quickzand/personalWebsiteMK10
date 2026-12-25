@@ -174,6 +174,9 @@ function formatExperienceTypeText(type) {
 
 function generateExperienceRow(experienceData) {
 	const row = $("<div>").addClass("experienceRow").addClass("shown");
+	// Prefixed so it can't collide with the filter chips, which use the bare
+	// type name as their class and get toggled by $("." + type).
+	row.addClass("type-" + experienceData.type);
 	// add the date range to the row
 	const date = $("<div>").addClass("experienceDate");
 	date.text(experienceData.timeline);
@@ -211,7 +214,33 @@ function experienceFilter() {
 	});
 
 	updateRowPositions();
+	// Rows fade for 300ms, which changes the timeline's height.
+	setTimeout(updateTimelineProgress, 350);
 }
+
+// Fills the timeline line up to the middle of the viewport as you scroll.
+function updateTimelineProgress() {
+	const container = document.getElementById("experiencesContainer");
+	const bar = document.getElementById("experiencesTimelineBar");
+	if (!container || !bar) return;
+	const rect = container.getBoundingClientRect();
+	if (!rect.height) return;
+	const progress = (window.innerHeight / 2 - rect.top) / rect.height;
+	bar.style.setProperty(
+		"--timeline-progress",
+		Math.min(1, Math.max(0, progress))
+	);
+}
+
+var timelineProgressQueued = false;
+$(window).on("scroll resize", function () {
+	if (timelineProgressQueued) return;
+	timelineProgressQueued = true;
+	requestAnimationFrame(function () {
+		timelineProgressQueued = false;
+		updateTimelineProgress();
+	});
+});
 
 function toggleExperienceType(type) {
 	if (selectedExperienceTypes.includes(type)) {

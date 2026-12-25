@@ -4,14 +4,85 @@
 	position: relative;
 }
 
+/* One color per experience type, shared by the timeline nodes, the card
+   badges and the filter chips. The chips carry the bare type name as a class,
+   rows carry "type-" + name. */
+.type-work,
+.experienceType.work {
+	--type-color: var(--first-accent-color);
+}
+
+.type-competition,
+.experienceType.competition {
+	--type-color: var(--second-accent-color);
+}
+
+.type-education,
+.experienceType.education {
+	--type-color: var(--foreground-color);
+}
+
+/* Faint track that fades out at both ends, with an accent fill that grows as
+   you scroll (--timeline-progress is set in experience.js). */
 #experiencesTimelineBar {
 	position: absolute;
 	width: 2px;
 	height: 100%;
-	background: var(--foreground-color);
 	left: 50%;
 	top: 0;
 	transform: translateX(-50%);
+	-webkit-mask-image: linear-gradient(
+		180deg,
+		transparent 0%,
+		black 4%,
+		black 96%,
+		transparent 100%
+	);
+	mask-image: linear-gradient(
+		180deg,
+		transparent 0%,
+		black 4%,
+		black 96%,
+		transparent 100%
+	);
+}
+
+#experiencesTimelineBar::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: var(--foreground-color);
+	opacity: 0.2;
+}
+
+#experiencesTimelineBar::after {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: calc(var(--timeline-progress, 0) * 100%);
+	background: var(--first-accent-color);
+	transition: height 0.1s linear;
+}
+
+/* Node where each entry meets the line */
+.experienceRow {
+	position: relative;
+}
+
+.experienceRow::before {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--type-color, var(--foreground-color));
+	border: 3px solid rgba(15, 15, 15, 0.6);
+	transform: translate(-50%, -50%);
+	z-index: 1;
 }
 
 .experienceCard {
@@ -117,10 +188,20 @@
 
 .experienceCardType {
 	font-family: var(--title-font);
-	text-align: right;
 	font-weight: 200;
 	margin-top: 0.5rem;
-	font-style: italic;
+	display: flex;
+	justify-content: flex-end;
+	align-items: center;
+	gap: 0.4em;
+}
+
+.experienceCardType::before {
+	content: "";
+	width: 0.55em;
+	height: 0.55em;
+	border-radius: 50%;
+	background: var(--type-color, var(--foreground-color));
 }
 
 #experienceTypes {
@@ -139,9 +220,24 @@
 	transition: all 0.15s ease-in-out;
 }
 
+.experienceType::before {
+	content: "";
+	display: inline-block;
+	width: 0.55em;
+	height: 0.55em;
+	margin-right: 0.4em;
+	border-radius: 50%;
+	vertical-align: 0.05em;
+	background: var(--type-color, var(--foreground-color));
+}
+
 .experienceType.selected {
-	background-color: var(--first-accent-color);
+	background-color: var(--type-color, var(--first-accent-color));
 	color: var(--main-background-color);
+}
+
+.experienceType.selected::before {
+	background: var(--main-background-color);
 }
 
 .experienceType:hover {

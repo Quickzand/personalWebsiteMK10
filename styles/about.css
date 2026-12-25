@@ -2,17 +2,17 @@
 	flex: 2;
 	min-width: 0;
 	font-family: var(--title-font);
-	font-size: 1.65rem;
+	/* Grows a little on wide screens so the text fills more of a row that the
+	   resume preview now keeps from getting short */
+	font-size: clamp(1.65rem, 1.1rem + 0.6vw, 2.1rem);
 	text-align: left;
 	padding: 1rem;
 	font-weight: bold;
 	line-height: 1.6;
 	position: relative;
-	background-color: var(--glassy-background-color);
-	box-shadow: var(--glassy-box-shadow);
+	background-color: var(--glassy-faint-background-color);
+	box-shadow: var(--glassy-faint-box-shadow);
 	border-radius: 1rem;
-	backdrop-filter: blur(10px);
-	-webkit-backdrop-filter: blur(10px);
 }
 
 #missionStatementPlaceholder {
@@ -53,10 +53,13 @@
 #resumeContainer {
 	flex: 1;
 	min-width: 0;
+	/* A sidebar, not a third of the row: past this the mission text gets the
+	   extra width instead */
+	max-width: 22rem;
 	padding: 1rem;
 	border-radius: 1rem;
-	background-color: var(--glassy-background-color);
-	box-shadow: var(--glassy-box-shadow);
+	background-color: var(--glassy-faint-background-color);
+	box-shadow: var(--glassy-faint-box-shadow);
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
@@ -70,21 +73,25 @@
 	opacity: 0.8;
 }
 
+/* The preview never gets shorter than a page-top crop, so the row grows to fit
+   it instead of squashing it into a strip; it still stretches when the text
+   makes the row taller. */
 #resumeContainer iframe {
 	width: 100%;
-	flex: 1;
-	min-height: 0;
+	flex: 1 0 auto;
+	aspect-ratio: 4 / 3;
 	border-radius: 0.5rem;
 	border: none;
 	display: block;
+	-webkit-mask-image: linear-gradient(to bottom, black 80%, transparent);
+	mask-image: linear-gradient(to bottom, black 80%, transparent);
 }
 
 #resumeContainerContent {
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
-	flex: 1;
-	min-height: 0;
+	flex: 1 0 auto;
 }
 
 #resumeButtons {
@@ -121,6 +128,10 @@
 	#aboutHead {
 		flex-direction: column;
 		max-height: none;
+	}
+
+	#resumeContainer {
+		max-width: none;
 	}
 
 	#resumeButtons {

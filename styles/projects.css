@@ -345,8 +345,8 @@
 
 .projectSection {
 	margin: 1rem;
-	background-color: var(--glassy-background-color);
-	box-shadow: var(--glassy-box-shadow);
+	background-color: var(--glassy-faint-background-color);
+	box-shadow: var(--glassy-faint-box-shadow);
 	padding: 1rem;
 	border-radius: 1rem;
 	white-space: pre-wrap;
@@ -371,10 +371,10 @@
 }
 
 .projectSection.imageParagraphSection p {
-	background-color: var(--glassy-background-color);
+	background-color: var(--glassy-faint-background-color);
 	padding: 1rem;
 	border-radius: 1rem;
-	box-shadow: var(--glassy-box-shadow);
+	box-shadow: var(--glassy-faint-box-shadow);
 	flex: 1;
 }
 
